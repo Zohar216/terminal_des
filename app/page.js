@@ -1,6 +1,7 @@
 import Terminal from './components/Terminal'
 import HeroSection from './components/HeroSection'
-import ProductsSection from './components/ProductsSection'
+import ProcessSection from './components/ProcessSection'
+import PricingSection from './components/PricingSection'
 import FeaturesSection from './components/FeaturesSection'
 import CTASection from './components/CTASection'
 import MarqueeBanner from './components/MarqueeBanner'
@@ -14,7 +15,8 @@ export default async function Home() {
             <MarqueeBanner />
             <Terminal>
                 <HeroSection messages={heroMessages} />
-                <ProductsSection />
+                <ProcessSection />
+                <PricingSection />
                 <FeaturesSection />
                 <CTASection />
             </Terminal>
