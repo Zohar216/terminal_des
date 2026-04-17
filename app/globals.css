@@ -458,6 +458,256 @@ body {
     margin-right: 8px;
 }
 
+/* ── Process + Pricing Side-by-Side ── */
+.pap-layout {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0 40px;
+    margin-top: 8px;
+    align-items: start;
+}
+
+.pap-divider {
+    background: #1e2530;
+    align-self: stretch;
+}
+
+.pap-left,
+.pap-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.pap-block-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #1e2530;
+}
+
+.pap-block-label {
+    color: #00ff00;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.pap-block-meta {
+    color: #30363d;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Steps */
+.pap-process-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.pap-step {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+}
+
+.pap-step-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding-top: 2px;
+}
+
+.pap-step-num {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #30363d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #00ff00;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.4);
+    background: #0d1117;
+}
+
+.pap-step-line {
+    width: 1px;
+    flex: 1;
+    min-height: 32px;
+    background: linear-gradient(to bottom, #30363d, transparent);
+    margin: 6px 0;
+}
+
+.pap-step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 28px;
+}
+
+.pap-step-command {
+    color: #00ff00;
+    font-size: 11px;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+.pap-step-title {
+    color: #e6edf3;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.pap-step-desc {
+    color: #8b949e;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Plans */
+.pap-pricing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pap-plan {
+    background: #0d1117;
+    border: 1px solid #1e2530;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.pap-plan::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background: #1e2530;
+    transition: background 0.25s ease;
+}
+
+.pap-plan:hover {
+    border-color: #30363d;
+    box-shadow: 0 0 18px rgba(0, 255, 0, 0.07);
+}
+
+.pap-plan:hover::before {
+    background: #00ff00;
+}
+
+.pap-plan--featured {
+    border-color: #2a3a2a;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.1);
+}
+
+.pap-plan--featured::before {
+    background: #00ff00;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.pap-plan-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.pap-plan-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pap-plan-name {
+    color: #00ff00;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px rgba(0, 255, 0, 0.4);
+}
+
+.pap-plan-tag {
+    color: #00ff00;
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: 0.6;
+}
+
+.pap-plan-price {
+    color: #e6edf3;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.pap-plan-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 12px 0;
+    border-top: 1px solid #1e2530;
+    border-bottom: 1px solid #1e2530;
+}
+
+.pap-plan-feat {
+    color: #8b949e;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pap-feat-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #00ff00;
+    opacity: 0.5;
+    flex-shrink: 0;
+}
+
+.pap-plan-cta {
+    background: transparent;
+    border: none;
+    color: #30363d;
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    letter-spacing: 1px;
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pap-plan-cta:hover {
+    color: #00ff00;
+}
+
+.pap-cta-prompt {
+    color: #00ff00;
+    text-shadow: 0 0 6px rgba(0, 255, 0, 0.4);
+}
+
 /* ── Process Section ── */
 .process-list {
     display: flex;
@@ -667,6 +917,17 @@ body {
 
     .pricing-grid {
         grid-template-columns: 1fr;
+    }
+
+    .pap-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .pap-divider {
+        width: 100%;
+        height: 1px;
+        background: #1e2530;
+        align-self: auto;
     }
 }
 
