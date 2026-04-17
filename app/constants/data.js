@@ -1,31 +1,31 @@
 export const HERO_MESSAGES = [
-    'SCANNING SHOE CATALOG...',
-    'Loading product database...',
-    'Analyzing inventory...',
-    'Establishing connection...',
-    'System ready. Welcome to SHOE STORE.'
+    'INITIALIZING LAUNCHPAD.DEV SYSTEM...',
+    'Analyzing your business requirements...',
+    'Loading conversion frameworks...',
+    'Deploying design protocols...',
+    'System ready. We build landing pages that convert.'
 ]
 
 export const PRODUCTS = [
-    { id: 1, name: 'RUNNER PRO', price: '₪299', description: 'High-performance running shoes' },
-    { id: 2, name: 'CASUAL CLASSIC', price: '₪199', description: 'Comfortable everyday sneakers' },
-    { id: 3, name: 'SPORT ELITE', price: '₪399', description: 'Professional athletic footwear' },
-    { id: 4, name: 'URBAN STYLE', price: '₪249', description: 'Modern streetwear design' },
-    { id: 5, name: 'COMFORT PLUS', price: '₪179', description: 'Maximum comfort technology' },
-    { id: 6, name: 'TRAIL MASTER', price: '₪349', description: 'Rugged outdoor adventure shoes' }
+    { id: 1, name: 'STARTER', price: '₪1,499', description: 'Single landing page, fast delivery, mobile-first design' },
+    { id: 2, name: 'BUSINESS', price: '₪2,999', description: 'Multi-section page with contact form and analytics setup' },
+    { id: 3, name: 'PRO', price: '₪4,999', description: 'Full funnel: landing page, thank-you page, email integration' },
+    { id: 4, name: 'BRAND KIT', price: '₪1,199', description: 'Logo, color palette, and typography system for your business' },
+    { id: 5, name: 'SEO BOOST', price: '₪899', description: 'On-page SEO optimization and speed audit for existing pages' },
+    { id: 6, name: 'CUSTOM', price: 'CONTACT US', description: 'Tailored solution for complex projects — let\'s talk' }
 ]
 
 export const FEATURES = [
-    { id: 1, title: 'FREE SHIPPING', text: 'On orders over ₪200' },
-    { id: 2, title: '30 DAY RETURN', text: 'Hassle-free returns' },
-    { id: 3, title: 'QUALITY GUARANTEE', text: 'Premium materials only' },
-    { id: 4, title: '24/7 SUPPORT', text: 'Always here to help' }
+    { id: 1, title: 'FAST DELIVERY', text: 'Live in 5-7 business days' },
+    { id: 2, title: 'CONVERSION-FOCUSED', text: 'Built to turn visitors into leads' },
+    { id: 3, title: 'MOBILE-FIRST', text: 'Perfect on every screen size' },
+    { id: 4, title: '24/7 SUPPORT', text: 'We are always here to help' }
 ]
 
 export const BANNER_ADS = [
-    '🔥 SALE: 50% OFF ON ALL PRODUCTS - LIMITED TIME ONLY 🔥',
-    '✨ FREE SHIPPING ON ORDERS OVER $200 ✨',
-    '🎁 NEW ARRIVALS: CHECK OUT OUR LATEST COLLECTION 🎁',
-    '💎 PREMIUM QUALITY GUARANTEED - 30 DAY RETURN POLICY 💎',
-    '⚡ FAST DELIVERY - ORDER NOW AND GET IT TOMORROW ⚡'
+    'LANDING PAGES THAT CONVERT — BUILT FOR YOUR BUSINESS',
+    'MOBILE-FIRST DESIGN — BLAZING FAST PERFORMANCE',
+    'FROM CONCEPT TO LIVE IN 5-7 BUSINESS DAYS',
+    'CONVERSION-OPTIMIZED — MORE LEADS, MORE REVENUE',
+    'CUSTOM DESIGN — NO TEMPLATES, NO SHORTCUTS'
 ]

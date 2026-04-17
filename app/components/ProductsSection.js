@@ -6,7 +6,7 @@ export default async function ProductsSection() {
 
     return (
         <div className="section" id="products">
-            <div className="section-title">// SERVICE PACKAGES</div>
+            <div className="section-title">// PRICING PACKAGES</div>
             <div className="products-grid">
                 {products.map((product, index) => (
                     <ProductCard key={product.id} product={product} index={index + 1} />
