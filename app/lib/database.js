@@ -1,6 +1,9 @@
 import { supabase } from './supabase'
+import { PRODUCTS, FEATURES, BANNER_ADS, HERO_MESSAGES } from '../constants/data'
 
 export async function getProducts() {
+    if (!supabase) return PRODUCTS
+
     const { data, error } = await supabase
         .from('products')
         .select('*')
@@ -8,13 +11,15 @@ export async function getProducts() {
 
     if (error) {
         console.error('Error fetching products:', error)
-        return []
+        return PRODUCTS
     }
 
-    return data || []
+    return data || PRODUCTS
 }
 
 export async function getProductById(id) {
+    if (!supabase) return PRODUCTS.find(p => p.id === Number(id)) || null
+
     const { data, error } = await supabase
         .from('products')
         .select('*')
@@ -23,26 +28,30 @@ export async function getProductById(id) {
 
     if (error) {
         console.error('Error fetching product:', error)
-        return null
+        return PRODUCTS.find(p => p.id === Number(id)) || null
     }
 
     return data
 }
 
 export async function getAllProductIds() {
+    if (!supabase) return PRODUCTS.map(p => p.id.toString())
+
     const { data, error } = await supabase
         .from('products')
         .select('id')
 
     if (error) {
         console.error('Error fetching product IDs:', error)
-        return []
+        return PRODUCTS.map(p => p.id.toString())
     }
 
     return data.map(product => product.id.toString())
 }
 
 export async function getFeatures() {
+    if (!supabase) return FEATURES
+
     const { data, error } = await supabase
         .from('features')
         .select('*')
@@ -50,13 +59,15 @@ export async function getFeatures() {
 
     if (error) {
         console.error('Error fetching features:', error)
-        return []
+        return FEATURES
     }
 
-    return data || []
+    return data || FEATURES
 }
 
 export async function getBannerAds() {
+    if (!supabase) return BANNER_ADS
+
     const { data, error } = await supabase
         .from('banner_ads')
         .select('text')
@@ -65,13 +76,15 @@ export async function getBannerAds() {
 
     if (error) {
         console.error('Error fetching banner ads:', error)
-        return []
+        return BANNER_ADS
     }
 
-    return data.map(ad => ad.text) || []
+    return data.map(ad => ad.text) || BANNER_ADS
 }
 
 export async function getHeroMessages() {
+    if (!supabase) return HERO_MESSAGES
+
     const { data, error } = await supabase
         .from('hero_messages')
         .select('message')
@@ -79,9 +92,9 @@ export async function getHeroMessages() {
 
     if (error) {
         console.error('Error fetching hero messages:', error)
-        return []
+        return HERO_MESSAGES
     }
 
-    return data.map(msg => msg.message) || []
+    return data.map(msg => msg.message) || HERO_MESSAGES
 }
 
