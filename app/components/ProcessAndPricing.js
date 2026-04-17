@@ -1,29 +1,47 @@
 'use client'
 
-const STEPS = [
+const PILLARS = [
     {
-        step: '01',
-        command: 'init --discovery',
-        title: 'גילוי ואסטרטגיה',
-        description: 'שיחת פתיחה להבנת העסק, הקהל, והמטרה. מגדירים יחד את המסר המרכזי ואת פעולת הקריאה לפעולה.',
+        id: 'design',
+        command: 'module: design',
+        title: 'עיצוב שמשאיר רושם',
+        stats: [
+            { label: 'CONVERSION_RATE', value: '+38%' },
+            { label: 'BOUNCE_RATE', value: '-52%' },
+        ],
+        points: [
+            'כל דף מעוצב מאפס — אין תבניות, אין קיצורי דרך',
+            'היררכיה ויזואלית שמובילה את המבקר לפעולה',
+            'טיפוגרפיה, צבע, ורווחים — כל פיקסל עובד בשבילך',
+        ],
     },
     {
-        step: '02',
-        command: 'design --wireframe',
-        title: 'עיצוב ואב-טיפוס',
-        description: 'בניית מבנה הדף, היררכיית תוכן, ועיצוב ויזואלי. כל קומפוננטה מתוכננת להמרה מקסימלית.',
+        id: 'dev',
+        command: 'module: development',
+        title: 'פיתוח מקצועי ומהיר',
+        stats: [
+            { label: 'LOAD_TIME', value: '<1.2s' },
+            { label: 'LIGHTHOUSE', value: '98/100' },
+        ],
+        points: [
+            'קוד נקי, רספונסיבי, ומותאם לכל מכשיר ודפדפן',
+            'מהירות טעינה מיטבית — Google אוהב, לקוחות נשארים',
+            'SEO טכני מובנה מהיסוד: מטא, schema, ו-sitemap',
+        ],
     },
     {
-        step: '03',
-        command: 'build --production',
-        title: 'פיתוח ובנייה',
-        description: 'קוד נקי, מהירות טעינה מיטבית, ועיצוב רספונסיבי לכל מכשיר. SEO מובנה מהיסוד.',
-    },
-    {
-        step: '04',
-        command: 'deploy --live',
-        title: 'השקה ואופטימיזציה',
-        description: 'העלאה לאוויר, חיבור לדומיין, הגדרת אנליטיקס, ומעקב אחר ביצועים ראשוניים.',
+        id: 'growth',
+        command: 'module: growth',
+        title: 'כלי לצמיחה עסקית',
+        stats: [
+            { label: 'AVG_LEADS_INCREASE', value: '+3.2x' },
+            { label: 'ROI_TRACKED', value: '100%' },
+        ],
+        points: [
+            'אינטגרציה לאנליטיקס, פיקסל פייסבוק, ו-CRM',
+            'A/B testing מובנה לאופטימיזציה מתמשכת',
+            'דוחות ביצועים חודשיים — תמיד יודע מה עובד',
+        ],
     },
 ]
 
@@ -79,23 +97,38 @@ export default function ProcessAndPricing() {
         <div className="section" id="process-pricing">
             <div className="pap-layout">
 
-                {/* LEFT: HOW IT WORKS */}
+                {/* LEFT: VALUE PILLARS */}
                 <div className="pap-left">
                     <div className="pap-block-header">
-                        <span className="pap-block-label">// HOW IT WORKS</span>
-                        <span className="pap-block-meta">4 steps</span>
+                        <span className="pap-block-label">// WHY IT WORKS</span>
+                        <span className="pap-block-meta">3 modules</span>
                     </div>
                     <div className="pap-process-list">
-                        {STEPS.map((step, i) => (
-                            <div key={step.step} className="pap-step">
+                        {PILLARS.map((pillar, i) => (
+                            <div key={pillar.id} className="pap-step">
                                 <div className="pap-step-indicator">
-                                    <div className="pap-step-num">{step.step}</div>
-                                    {i < STEPS.length - 1 && <div className="pap-step-line" />}
+                                    <div className="pap-step-num">{String(i + 1).padStart(2, '0')}</div>
+                                    {i < PILLARS.length - 1 && <div className="pap-step-line" />}
                                 </div>
                                 <div className="pap-step-body">
-                                    <div className="pap-step-command">&gt; {step.command}</div>
-                                    <div className="pap-step-title">{step.title}</div>
-                                    <div className="pap-step-desc">{step.description}</div>
+                                    <div className="pap-step-command">&gt; {pillar.command}</div>
+                                    <div className="pap-step-title">{pillar.title}</div>
+                                    <div className="pap-pillar-stats">
+                                        {pillar.stats.map(s => (
+                                            <div key={s.label} className="pap-stat">
+                                                <span className="pap-stat-label">{s.label}</span>
+                                                <span className="pap-stat-value">{s.value}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <ul className="pap-pillar-points">
+                                        {pillar.points.map((p, j) => (
+                                            <li key={j} className="pap-pillar-point">
+                                                <span className="pap-point-arrow">›</span>
+                                                {p}
+                                            </li>
+                                        ))}
+                                    </ul>
                                 </div>
                             </div>
                         ))}
